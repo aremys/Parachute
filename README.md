@@ -1,6 +1,6 @@
 # Parachute
 
-> **Live demo:** [parachute-mqy1.onrender.com](https://parachute-mqy1.onrender.com) · **Telegram bot:** [@Parachuutebot](https://t.me/Parachuutebot) (send `bonk`, or tap New launches)
+> **Live demo:** [parachute-mqy1.onrender.com](https://parachute-mqy1.onrender.com) · **Telegram bot:** [@Parachuutebot](https://t.me/Parachuutebot) (send `bonk`, or tap New launches) · **Demo video:** [watch on X](https://x.com/RM_Shinigami/status/2131796050461573586)
 >
 > **New here? Start with the [plain-language whitepaper](WHITEPAPER.md).** It explains the problem and how Parachute works, in pictures and without technical terms.
 
