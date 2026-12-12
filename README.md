@@ -41,6 +41,16 @@ Normal trading leaves depth flat. Only adding or removing liquidity changes it, 
 | Developer wallet selling (5%+ of reserves in 10 minutes fires at once) | 25 | Pool trades + token info: `developer_address` |
 | Low GT score | 5 | Token info: `gt_score` |
 
+## Screenshots
+
+| Pre-flight Check on a brand-new launch | Copycat protection |
+|---|---|
+| ![A pool launched under a minute ago with about $1k in it is flagged Danger, don't buy](docs/screenshots/1-new-launch-danger.png) | ![Typing bonk finds the official token listed on CoinGecko and warns about a copycat](docs/screenshots/2-copycat-protection.png) |
+
+| Danger crosses the ripcord (demo setting) | Ripcord pulled: exit tested live, Telegram explains why |
+|---|---|
+| ![The dashboard: risk past the ripcord, Leaving](docs/screenshots/3-ripcord-dashboard.png) | ![The canopy screen with the tested exit, and the Telegram alert](docs/screenshots/4-ripcord-pulled.png) |
+
 ## Telegram bot
 
 | Command | What it does |
