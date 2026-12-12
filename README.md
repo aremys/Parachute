@@ -1,5 +1,7 @@
 # Parachute
 
+> **Live demo:** [parachute-mqy1.onrender.com](https://parachute-mqy1.onrender.com) · **Telegram bot:** [@Parachuutebot](https://t.me/Parachuutebot) (send `bonk`, or tap New launches)
+>
 > **New here? Start with the [plain-language whitepaper](WHITEPAPER.md).** It explains the problem and how Parachute works, in pictures and without technical terms.
 
 **Rug protection for Solana long-tail tokens, in two parts, both driven by CoinGecko onchain data:**
