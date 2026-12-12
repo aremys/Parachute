@@ -1,7 +1,7 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { config } from './config.js';
-import { state, save, log, reset } from './state.js';
+import { save, log, getWatch, newWatch, removeWatch } from './state.js';
 import { tokenPools, tokenInfo, poolInfo, poolOhlcvMinute, topHolders } from './coingecko.js';
 import { depthIndex } from './risk.js';
 import {
@@ -24,6 +24,12 @@ import { startBot } from './bot.js';
 const app = express();
 app.use(express.json({ limit: '1mb' }));
 app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
+
+// Each website visitor gets their own watch, keyed by an id their browser keeps.
+const watchIdOf = (req) => {
+  const raw = String(req.get('x-watch-id') || '');
+  return /^[A-Za-z0-9_-]{8,64}$/.test(raw) ? `web:${raw}` : 'web:anonymous';
+};
 
 const wrap = (fn) => async (req, res) => {
   try {
@@ -74,8 +80,8 @@ app.post(
     if (!checks.some((c) => c.ok)) throw new Error('None of the signed exits simulate successfully: ' + checks.map((c) => c.err).join('; '));
 
     const { pool: fresh, source } = await poolInfo(pool.address, mint);
-    reset();
-    state.armed = {
+    const w = newWatch(watchIdOf(req), null);
+    w.armed = {
       at: new Date().toISOString(),
       owner,
       mint,
@@ -90,12 +96,9 @@ app.post(
       demo: Boolean(demoThreshold),
       baseline: { peakDepth: depthIndex(fresh), peakAt: source.fetchedAt },
     };
-    state.health = { at: new Date().toISOString(), ok: true, results: checks };
+    w.health = { at: new Date().toISOString(), ok: true, results: checks };
     save();
-    log(`Armed ${token?.symbol || mint} on pool ${fresh.address} with ${exits.length} exit(s).`);
-    await sendTelegram(
-      `🪂 <b>Parachute packed for ${esc(token?.symbol || 'your token')}</b>\nYour sale is signed and ready. I only send it if the ripcord pulls.\n\n${ripcordLine(state.armed.threshold, state.armed.demo)}\n\nI\'ll message you here the moment it pulls.\n<i>Data by CoinGecko</i>`,
-    );
+    log(`[${w.id}] Armed ${token?.symbol || mint} on pool ${fresh.address} with ${exits.length} exit(s).`);
     setTimeout(tick, 500);
     return { ok: true, checks };
   }),
@@ -103,7 +106,7 @@ app.post(
 
 // Shadow mode
 app.get('/api/suggest-wallet', wrap(async (req) => suggestWallet(req.query.mint)));
-app.post('/api/arm-shadow', wrap(async (req) => armShadow(req.body)));
+app.post('/api/arm-shadow', wrap(async (req) => armShadow({ ...req.body, watchId: watchIdOf(req), chatId: null })));
 
 // Pre-flight Check: a cited verdict before you buy
 app.get(
@@ -116,7 +119,8 @@ app.get(
 );
 
 app.get('/api/status', (req, res) => {
-  const a = state.armed;
+  const w = getWatch(watchIdOf(req)) || { armed: null, latest: null, history: [], health: null, fired: null };
+  const a = w.armed;
   res.json({
     armed: a && {
       mode: a.mode || 'live',
@@ -132,35 +136,40 @@ app.get('/api/status', (req, res) => {
       baseline: a.baseline,
       noncePubkey: a.noncePubkey,
     },
-    latest: state.latest,
-    history: state.history,
-    health: state.health,
-    fired: state.fired,
-    log: state.log.slice(0, 15),
+    latest: w.latest,
+    history: w.history,
+    health: w.health,
+    fired: w.fired,
+    log: [],
     pollSeconds: config.pollSeconds,
   });
 });
 
-app.post('/api/health', wrap(async () => healthCheck()));
+app.post('/api/health', wrap(async (req) => healthCheck(getWatch(watchIdOf(req)))));
 
 app.post(
   '/api/disarm-tx',
-  wrap(async () => {
-    if (!state.armed) throw new Error('Nothing is armed');
-    if (state.armed.mode === 'shadow') {
-      log('Shadow watch stopped.');
-      reset();
+  wrap(async (req) => {
+    const w = getWatch(watchIdOf(req));
+    if (!w?.armed) {
+      if (w) removeWatch(w.id);
       return { shadow: true };
     }
-    return { txBase64: await buildDisarmTx(state.armed.owner, state.armed.noncePubkey) };
+    if (w.armed.mode === 'shadow') {
+      log(`[${w.id}] Shadow watch stopped.`);
+      removeWatch(w.id);
+      return { shadow: true };
+    }
+    return { txBase64: await buildDisarmTx(w.armed.owner, w.armed.noncePubkey) };
   }),
 );
 
 app.post(
   '/api/disarmed',
   wrap(async (req) => {
-    log(`Disarmed by user (nonce advanced in ${req.body.sig || 'unknown tx'}).`);
-    reset();
+    const id = watchIdOf(req);
+    log(`[${id}] Disarmed by user (nonce advanced in ${req.body.sig || 'unknown tx'}).`);
+    removeWatch(id);
     return { ok: true };
   }),
 );

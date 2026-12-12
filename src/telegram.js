@@ -2,8 +2,9 @@ import { config } from './config.js';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-export async function sendTelegram(html) {
-  if (!config.telegramToken || !config.telegramChatId) {
+// chatId: a Telegram chat id, or null for website watches (no Telegram message).
+export async function sendTelegram(html, chatId = config.telegramChatId) {
+  if (!config.telegramToken || !chatId) {
     console.log('[telegram not configured]\n' + html.replace(/<[^>]+>/g, ''));
     return { ok: false, skipped: true };
   }
@@ -11,7 +12,7 @@ export async function sendTelegram(html) {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
-      chat_id: config.telegramChatId,
+      chat_id: chatId,
       text: html,
       parse_mode: 'HTML',
       disable_web_page_preview: true,

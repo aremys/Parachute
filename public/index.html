@@ -296,8 +296,19 @@ import { Transaction, VersionedTransaction } from 'https://esm.sh/@solana/web3.j
 const $ = (id) => document.getElementById(id);
 const b64ToBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 const bytesToB64 = (bytes) => { let s = ''; bytes.forEach((b) => (s += String.fromCharCode(b))); return btoa(s); };
+// Each browser gets its own watch: a random id kept in this browser.
+const WATCH_ID = (() => {
+  let id = null;
+  try { id = localStorage.getItem('parachute-watch-id'); } catch {}
+  if (!id) {
+    id = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
+    try { localStorage.setItem('parachute-watch-id', id); } catch {}
+  }
+  return id;
+})();
 const api = async (path, body) => {
-  const res = await fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const headers = { 'x-watch-id': WATCH_ID, ...(body ? { 'content-type': 'application/json' } : {}) };
+  const res = await fetch(path, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers });
   const json = await res.json();
   if (!res.ok) throw new Error(json.error || res.statusText);
   return json;

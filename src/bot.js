@@ -1,8 +1,7 @@
 // Telegram bot. Compact by design: few buttons, refreshes edit the same message,
-// and typing "/" shows command suggestions. Anyone can check tokens. Only the owner
-// chat (TELEGRAM_CHAT_ID) can start or stop a watch.
+// and typing "/" shows command suggestions. Every chat gets its own watch.
 import { config } from './config.js';
-import { state, log, reset } from './state.js';
+import { log, getWatch, removeWatch } from './state.js';
 import { runPreflight } from './preflight.js';
 import { armShadow, suggestWallet } from './shadow.js';
 import { esc } from './telegram.js';
@@ -76,16 +75,19 @@ export function formatPreflight(r) {
   );
 }
 
-export function formatStatus() {
-  const a = state.armed;
-  const f = state.fired;
+const wid = (chatId) => `tg:${chatId}`;
+
+export function formatStatus(chatId) {
+  const w = getWatch(wid(chatId)) || {};
+  const a = w.armed;
+  const f = w.fired;
   if (f) {
     return f.shadow
       ? `🪂 <b>Ripcord pulled (shadow)</b> at ${hhmm(f.at)} UTC · risk ${f.score}/100\n${f.failed ? 'No route would have landed.' : `The exit would have returned <b>${(f.receivedLamports / 1e9).toFixed(4)} SOL</b> via ${esc(f.route)}.`}`
       : `🪂 <b>Ripcord pulled</b> at ${hhmm(f.at)} UTC · risk ${f.score}/100\n${f.sig ? `<a href="https://solscan.io/tx/${f.sig}">View transaction</a>` : 'No exit landed.'}`;
   }
   if (!a) return '📡 Not watching anything.\nPaste a token address to check it, then tap <b>Watch</b>.';
-  const l = state.latest;
+  const l = w.latest;
   const top = (l?.signals || [])
     .filter((s) => s.points >= 0.5)
     .sort((x, y) => y.points - x.points)
@@ -98,11 +100,11 @@ export function formatStatus() {
     `📡 <b>${esc(a.token?.symbol || '')}</b> · ${a.mode === 'shadow' ? 'shadow' : 'live'}${a.demo ? ' · demo' : ''}\n` +
     `${bar} <b>${score}</b>/100 · ripcord ${a.threshold}\n` +
     `${top || 'No warning signs right now.'}\n` +
-    `<i>${state.health?.ok ? 'Exit verified' : 'Exit needs re-arming'} · checked ${hhmm(l?.at)} UTC</i>`
+    `<i>${w.health?.ok ? 'Exit verified' : 'Exit needs re-arming'} · checked ${hhmm(l?.at)} UTC</i>`
   );
 }
 
-const STATUS_ROWS = () => (state.armed && !state.fired ? [[btn('🔄 Refresh', 'r:status'), btn('⏹ Stop', 'stop')]] : [[btn('🔄 Refresh', 'r:status')]]);
+const STATUS_ROWS = (chatId) => { const w = getWatch(wid(chatId)); return w?.armed && !w?.fired ? [[btn('🔄 Refresh', 'r:status'), btn('⏹ Stop', 'stop')]] : [[btn('🔄 Refresh', 'r:status')]]; };
 
 async function poolsMessage(kind) {
   const { pools, source } = kind === 'trending' ? await trendingPools() : await newPools();
@@ -120,11 +122,6 @@ async function poolsMessage(kind) {
 }
 
 // ---------------- actions ----------------
-function isOwner(chatId) {
-  if (!config.telegramChatId) return true; // no owner set yet: this is your own bot
-  return String(chatId) === String(config.telegramChatId);
-}
-
 const awaiting = new Map(); // chatId -> 'check' | 'watch'
 
 async function doCheck(chatId, input) {
@@ -175,7 +172,6 @@ async function isToken(mint) {
 }
 
 async function doWatch(chatId, mint, demo = false) {
-  if (!isOwner(chatId)) return send(chatId, 'Only the owner of this Parachute can start a watch.');
   if (!mint || !MINT_RE.test(mint)) {
     awaiting.set(chatId, 'watch');
     return send(chatId, 'Paste the address of the token to watch:');
@@ -184,8 +180,8 @@ async function doWatch(chatId, mint, demo = false) {
   const id = msg.result?.message_id;
   try {
     const wallet = (await suggestWallet(mint)).address;
-    await armShadow({ owner: wallet, mint, demoThreshold: demo ? 5 : null });
-    return id ? edit(chatId, id, formatStatus(), STATUS_ROWS()) : send(chatId, formatStatus(), STATUS_ROWS());
+    await armShadow({ owner: wallet, mint, demoThreshold: demo ? 5 : null, watchId: wid(chatId), chatId });
+    return id ? edit(chatId, id, formatStatus(chatId), STATUS_ROWS(chatId)) : send(chatId, formatStatus(chatId), STATUS_ROWS(chatId));
   } catch (e) {
     const html = `⚠️ Couldn't start watching: ${esc(e.message)}`;
     return id ? edit(chatId, id, html) : send(chatId, html);
@@ -193,11 +189,10 @@ async function doWatch(chatId, mint, demo = false) {
 }
 
 async function doStop(chatId) {
-  if (!isOwner(chatId)) return send(chatId, 'Only the owner can stop a watch.');
-  if (state.armed?.mode === 'live') return send(chatId, 'A live parachute is disarmed from the dashboard, because your wallet has to sign it.');
-  if (!state.armed && !state.fired) return send(chatId, 'Nothing to stop.');
-  reset();
-  log('Shadow watch stopped from Telegram.');
+  const w = getWatch(wid(chatId));
+  if (!w?.armed && !w?.fired) return send(chatId, 'Nothing to stop.');
+  removeWatch(wid(chatId));
+  log(`[${wid(chatId)}] Watch stopped from Telegram.`);
   return send(chatId, '⏹ Stopped watching.');
 }
 
@@ -232,7 +227,7 @@ async function handle(msg) {
         return send(chatId, m.html, m.rows);
       }
       case '/status':
-        return send(chatId, formatStatus(), STATUS_ROWS());
+        return send(chatId, formatStatus(chatId), STATUS_ROWS(chatId));
       case '/stop':
         return doStop(chatId);
       default:
@@ -257,14 +252,14 @@ async function handleButton(q) {
     if (action === 'demo') return doWatch(chatId, arg, true);
     if (action === 'stop') return doStop(chatId);
     if (action === 'help') return send(chatId, HELP);
-    if (action === 'status') return send(chatId, formatStatus(), STATUS_ROWS());
+    if (action === 'status') return send(chatId, formatStatus(chatId), STATUS_ROWS(chatId));
     if (action === 'trending' || action === 'new') {
       const m = await poolsMessage(action);
       return send(chatId, m.html, m.rows);
     }
     if (action === 'r') {
       // Refresh in place instead of adding another message
-      if (arg === 'status') return edit(chatId, messageId, formatStatus(), STATUS_ROWS());
+      if (arg === 'status') return edit(chatId, messageId, formatStatus(chatId), STATUS_ROWS(chatId));
       const m = await poolsMessage(arg);
       return edit(chatId, messageId, m.html, m.rows);
     }
@@ -292,7 +287,6 @@ export async function startBot() {
   }
   await tg('setChatMenuButton', { menu_button: { type: 'commands' } }).catch(() => {});
   await tg('setMyShortDescription', { short_description: 'Check a Solana token before you buy. Get out before a rug finishes. Data by CoinGecko.' }).catch(() => {});
-  if (!config.telegramChatId) log('Note: TELEGRAM_CHAT_ID is empty, so anyone who finds your bot can start or stop a watch.');
   log(`Telegram bot @${me.result.username} is listening. Open it in Telegram and send /start.`);
 
   let offset = 0;

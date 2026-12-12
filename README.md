@@ -56,13 +56,13 @@ Normal trading leaves depth flat. Only adding or removing liquidity changes it, 
 | Command | What it does |
 |---|---|
 | `/check <anything>` (or just send it) | Pre-flight Check. Accepts a token name or `$SYMBOL`, a mint, a pool address, or a pump.fun / DexScreener / Birdeye / GeckoTerminal link. Warns when copycat tokens share the name. |
-| `/watch <mint>` | Watch a token in shadow mode on a real holder's wallet, with a demo ripcord (owner only) |
+| `/watch <mint>` | Watch a token in shadow mode on a real holder's wallet (add `demo` for a fast ripcord). Every chat gets its own watch |
 | `/status` | Current risk, top signals and exit health |
-| `/stop` | Stop a shadow watch (owner only) |
+| `/stop` | Stop your watch |
 | `/trending` | Trending Solana pools from CoinGecko, each with a one-tap Pre-flight Check |
 | `/new` | The newest Solana pools, where most rugs happen, each with a one-tap check |
 
-Typing `/` in the chat shows these commands. Refresh buttons update the same message instead of adding new ones.
+Every Telegram chat and every website visitor gets their own watch, so many people can use Parachute at once (up to 25 active watches, each running for up to 3 hours). Typing `/` in the chat shows these commands. Refresh buttons update the same message instead of adding new ones.
 
 ## How the CoinGecko API is used
 
