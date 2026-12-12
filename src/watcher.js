@@ -15,7 +15,10 @@ export async function tick() {
   try {
     sweep();
     for (const w of allWatches()) {
-      if (w.armed && !w.fired) await tickWatch(w);
+      // A stuck network call must never freeze the whole watcher: give each watch 90 seconds.
+      if (w.armed && !w.fired) {
+        await Promise.race([tickWatch(w), new Promise((r) => setTimeout(r, 90000))]);
+      }
     }
     save();
   } finally {

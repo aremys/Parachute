@@ -24,6 +24,7 @@ const COMMANDS = [
 
 async function tg(method, body) {
   const res = await fetch(`${API()}/${method}`, {
+    signal: AbortSignal.timeout(15000),
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
@@ -293,7 +294,10 @@ export async function startBot() {
   let lastError = '';
   for (;;) {
     try {
-      const res = await fetch(`${API()}/getUpdates?timeout=30&offset=${offset}&allowed_updates=${encodeURIComponent('["message","callback_query"]')}`);
+      // Telegram holds this request open for up to 25 s; give up at 40 s so a dropped connection can't hang the bot.
+      const res = await fetch(`${API()}/getUpdates?timeout=25&offset=${offset}&allowed_updates=${encodeURIComponent('["message","callback_query"]')}`, {
+        signal: AbortSignal.timeout(40000),
+      });
       const json = await res.json();
       if (!json.ok) {
         const msg =

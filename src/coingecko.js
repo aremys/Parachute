@@ -21,7 +21,7 @@ function headers() {
 async function cg(path, params = {}) {
   const url = new URL(base() + path);
   for (const [k, v] of Object.entries(params)) if (v !== undefined) url.searchParams.set(k, String(v));
-  const res = await fetch(url, { headers: headers() });
+  const res = await fetch(url, { headers: headers(), signal: AbortSignal.timeout(20000) });
   if (!res.ok) {
     const body = await res.text();
     throw new Error(`CoinGecko ${res.status} on ${path}: ${body.slice(0, 200)}`);

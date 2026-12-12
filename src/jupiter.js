@@ -25,7 +25,7 @@ export async function buildSwap({ inputMint, outputMint, amount, taker, slippage
   if (excludeDexes?.length) url.searchParams.set('excludeDexes', excludeDexes.join(','));
   const headers = { accept: 'application/json' };
   if (config.jupiterKey) headers['x-api-key'] = config.jupiterKey;
-  const res = await fetch(url, { headers });
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`Jupiter ${res.status}: ${(await res.text()).slice(0, 300)}`);
   return res.json();
 }
