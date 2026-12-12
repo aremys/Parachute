@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 584" width="1200" height="584" role="img" aria-label="Two signed sales share one serial number so only one can happen">
+<title>Two signed sales share one serial number so only one can happen</title>
+<rect width="1200" height="584" rx="24" fill="#0b1220"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#e9f1ff" text-anchor="start" >Why it's safe: two cheques, one serial number</text>
+<text x="48" y="100" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8a97b0" text-anchor="start" >You sign two ready-made sales in advance, like two cheques sharing one serial number.</text>
+<text x="48" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8a97b0" text-anchor="start" >Whichever is cashed first works. The other is then rejected.</text>
+<rect x="48" y="158" width="532" height="230" rx="18" fill="#111b2e" stroke="#3ee6c4" stroke-opacity="0.9" stroke-width="2"/>
+<text x="76" y="202" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#e9f1ff" text-anchor="start" >Sale A</text>
+<text x="552" y="202" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="600" fill="#8a97b0" text-anchor="end" >No. 0427</text>
+<text x="76" y="246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#e9f1ff" text-anchor="start" >Sell my tokens for SOL</text>
+<text x="76" y="274" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#e9f1ff" text-anchor="start" >Pay to: my own wallet</text>
+<text x="76" y="302" font-style="italic" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#e9f1ff" text-anchor="start" >Signed: me</text>
+<rect x="348" y="314" width="204" height="52" rx="10" fill="#3ee6c4" fill-opacity=".15" transform="rotate(-6 450 340)"/>
+<text font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" transform="rotate(-6 450 340)" x="450" y="349"  font-size="22" font-weight="800" fill="#3ee6c4" text-anchor="middle" >CASHED ✓</text>
+<rect x="620" y="158" width="532" height="230" rx="18" fill="#111b2e" stroke="#ff4d5e" stroke-opacity="0.35" stroke-width="2"/>
+<text x="648" y="202" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#e9f1ff" text-anchor="start" >Sale B</text>
+<text x="1124" y="202" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="600" fill="#8a97b0" text-anchor="end" >No. 0427</text>
+<text x="648" y="246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#e9f1ff" text-anchor="start" >Sell my tokens for SOL</text>
+<text x="648" y="274" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#e9f1ff" text-anchor="start" >Pay to: my own wallet</text>
+<text x="648" y="302" font-style="italic" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#e9f1ff" text-anchor="start" >Signed: me</text>
+<rect x="920" y="314" width="204" height="52" rx="10" fill="#ff4d5e" fill-opacity=".15" transform="rotate(-6 1022 340)"/>
+<text font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" transform="rotate(-6 1022 340)" x="1022" y="349"  font-size="22" font-weight="800" fill="#ff4d5e" text-anchor="middle" >REJECTED ✗</text>
+<text x="886" y="416" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#ff4d5e" text-anchor="middle" >serial number already used</text>
+<circle cx="60" cy="466" r="6" fill="#3ee6c4"/>
+<text x="80" y="472" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#3ee6c4" text-anchor="start" >At most one sale can ever happen.</text>
+<circle cx="60" cy="504" r="6" fill="#3ee6c4"/>
+<text x="80" y="510" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#e9f1ff" text-anchor="start" >Parachute can't change the amount, the lowest price you'll accept, or where the money goes.</text>
+<circle cx="60" cy="542" r="6" fill="#3ee6c4"/>
+<text x="80" y="548" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#e9f1ff" text-anchor="start" >It never sees your keys. One click on "Disarm" cancels both cheques.</text>
+</svg>

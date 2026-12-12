@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" role="img" aria-label="Five warning signs feed one danger score">
+<title>Five warning signs feed one danger score</title>
+<rect width="1200" height="610" rx="24" fill="#0b1220"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#e9f1ff" text-anchor="start" >Step 3: what Parachute watches for</text>
+<text x="48" y="100" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8a97b0" text-anchor="start" >Five warning signs add up to a danger score from 0 to 100. You choose where the ripcord is.</text>
+<defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a97b0"/></marker><linearGradient id="g" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#3ee6c4"/><stop offset=".55" stop-color="#ffb547"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient></defs>
+<rect x="48" y="134" width="500" height="62" rx="14" fill="#111b2e"/>
+<rect x="48" y="134" width="6" height="62" rx="3" fill="#3ee6c4"/>
+<text x="76" y="162" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e9f1ff" text-anchor="start" >Money leaving the pool</text>
+<text x="76" y="184" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="start" >while the price looks calm</text>
+<path d="M552 165 C640 165 640 360 700 360" stroke="#8a97b0" stroke-opacity=".5" stroke-width="2" fill="none"/>
+<rect x="48" y="210" width="500" height="62" rx="14" fill="#111b2e"/>
+<rect x="48" y="210" width="6" height="62" rx="3" fill="#ff4d5e"/>
+<text x="76" y="238" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e9f1ff" text-anchor="start" >The creator's wallet selling</text>
+<text x="76" y="260" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="start" >spotted in live trades</text>
+<path d="M552 241 C640 241 640 360 700 360" stroke="#8a97b0" stroke-opacity=".5" stroke-width="2" fill="none"/>
+<rect x="48" y="286" width="500" height="62" rx="14" fill="#111b2e"/>
+<rect x="48" y="286" width="6" height="62" rx="3" fill="#ffb547"/>
+<text x="76" y="314" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e9f1ff" text-anchor="start" >One wallet dumping a lot</text>
+<text x="76" y="336" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="start" >a big share of the pool at once</text>
+<path d="M552 317 C640 317 640 360 700 360" stroke="#8a97b0" stroke-opacity=".5" stroke-width="2" fill="none"/>
+<rect x="48" y="362" width="500" height="62" rx="14" fill="#111b2e"/>
+<rect x="48" y="362" width="6" height="62" rx="3" fill="#ffb547"/>
+<text x="76" y="390" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e9f1ff" text-anchor="start" >Sells swamping buys</text>
+<text x="76" y="412" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="start" >panic in the last 5 minutes</text>
+<path d="M552 393 C640 393 640 360 700 360" stroke="#8a97b0" stroke-opacity=".5" stroke-width="2" fill="none"/>
+<rect x="48" y="438" width="500" height="62" rx="14" fill="#111b2e"/>
+<rect x="48" y="438" width="6" height="62" rx="3" fill="#7cc4ff"/>
+<text x="76" y="466" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e9f1ff" text-anchor="start" >Price falling fast</text>
+<text x="76" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="start" >the last thing to move</text>
+<path d="M552 469 C640 469 640 360 700 360" stroke="#8a97b0" stroke-opacity=".5" stroke-width="2" fill="none"/>
+<path d="M700 360 H738" stroke="#8a97b0" stroke-width="2" marker-end="url(#c)"/>
+<rect x="748" y="134" width="404" height="440" rx="18" fill="#111b2e"/>
+<text x="950" y="176" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" font-weight="600" fill="#8a97b0" text-anchor="middle" letter-spacing="2">DANGER SCORE</text>
+<rect x="830" y="200" width="44" height="340" rx="22" fill="#0b1220"/><rect x="834" y="204" width="36" height="332" rx="18" fill="url(#g)" fill-opacity=".85"/>
+<line x1="810" x2="1000" y1="336.8" y2="336.8" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="1010" y="342.8" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#ff4d5e" text-anchor="start" >RIPCORD</text>
+<text x="1010" y="364.8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#8a97b0" text-anchor="start" >you set it</text>
+<text x="820" y="210" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="400" fill="#8a97b0" text-anchor="end" >100</text>
+<text x="820" y="540" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="400" fill="#8a97b0" text-anchor="end" >0</text>
+<text x="1010" y="470" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9f1ff" text-anchor="start" >Below the line:</text>
+<text x="1010" y="492" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="start" >keep watching</text>
+<text x="1010" y="246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9f1ff" text-anchor="start" >Above the line:</text>
+<text x="1010" y="268" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="start" >sell, then tell you</text>
+</svg>

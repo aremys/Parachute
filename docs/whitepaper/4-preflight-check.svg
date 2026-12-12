@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 646" width="1200" height="646" role="img" aria-label="Example pre-flight check result">
+<title>Example pre-flight check result</title>
+<rect width="1200" height="646" rx="24" fill="#0b1220"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#e9f1ff" text-anchor="start" >Step 1: the Pre-flight Check</text>
+<text x="48" y="100" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8a97b0" text-anchor="start" >Every answer comes from CoinGecko's live data and shows where it came from. Example result:</text>
+<rect x="48" y="128" width="1104" height="458" rx="18" fill="#111b2e"/>
+<text x="80" y="170" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" font-weight="600" fill="#8a97b0" text-anchor="start" letter-spacing="2">PRE-FLIGHT CHECK · EXAMPLE TOKEN</text>
+<rect x="830" y="146" width="290" height="40" rx="20" fill="#ff4d5e" fill-opacity=".15"/>
+<text x="975" y="173" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ff4d5e" text-anchor="middle" >High risk: don't jump</text>
+<line x1="80" x2="1120" y1="194" y2="194" stroke="#2a3550"/>
+<circle cx="92" cy="222" r="9" fill="#ff4d5e"/>
+<text x="116" y="228" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#e9f1ff" text-anchor="start" >Can your tokens be frozen?</text>
+<text x="1120" y="228" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#8a97b0" text-anchor="end" >Yes: someone can still freeze holders' tokens</text>
+<line x1="80" x2="1120" y1="252" y2="252" stroke="#2a3550"/>
+<circle cx="92" cy="280" r="9" fill="#ff4d5e"/>
+<text x="116" y="286" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#e9f1ff" text-anchor="start" >How much does the creator hold?</text>
+<text x="1120" y="286" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#8a97b0" text-anchor="end" >14.2% of all tokens</text>
+<line x1="80" x2="1120" y1="310" y2="310" stroke="#2a3550"/>
+<circle cx="92" cy="338" r="9" fill="#ff4d5e"/>
+<text x="116" y="344" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#e9f1ff" text-anchor="start" >How old is the pool?</text>
+<text x="1120" y="344" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#8a97b0" text-anchor="end" >Created 40 minutes ago</text>
+<line x1="80" x2="1120" y1="368" y2="368" stroke="#2a3550"/>
+<circle cx="92" cy="396" r="9" fill="#ffb547"/>
+<text x="116" y="402" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#e9f1ff" text-anchor="start" >Enough money in the pool to get out?</text>
+<text x="1120" y="402" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#8a97b0" text-anchor="end" >Thin: 0.9% of the token's value</text>
+<line x1="80" x2="1120" y1="426" y2="426" stroke="#2a3550"/>
+<circle cx="92" cy="454" r="9" fill="#3ee6c4"/>
+<text x="116" y="460" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#e9f1ff" text-anchor="start" >Can you sell it at all?</text>
+<text x="1120" y="460" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#8a97b0" text-anchor="end" >Yes, it is not a trap token</text>
+<line x1="80" x2="1120" y1="484" y2="484" stroke="#2a3550"/>
+<circle cx="92" cy="512" r="9" fill="#3ee6c4"/>
+<text x="116" y="518" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#e9f1ff" text-anchor="start" >Can more tokens be printed?</text>
+<text x="1120" y="518" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#8a97b0" text-anchor="end" >No, that power was given up</text>
+<text x="48" y="622" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="start" >Green means CoinGecko's data shows no major warning signs right now. It is not a guarantee.</text>
+</svg>

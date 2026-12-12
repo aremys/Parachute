@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" width="1200" height="510" role="img" aria-label="How Parachute works in four steps">
+<title>How Parachute works in four steps</title>
+<rect width="1200" height="510" rx="24" fill="#0b1220"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#e9f1ff" text-anchor="start" >How Parachute works</text>
+<text x="48" y="100" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8a97b0" text-anchor="start" >Four steps. You stay in control the whole way, and your keys never leave your wallet.</text>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a97b0"/></marker></defs>
+<rect x="48" y="130" width="258" height="300" rx="18" fill="#111b2e"/>
+<circle cx="84" cy="166" r="18" fill="#7cc4ff" fill-opacity=".18"/>
+<text x="84" y="173" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#7cc4ff" text-anchor="middle" >1</text>
+<rect x="147" y="207" width="60" height="76" rx="8" fill="none" stroke="#7cc4ff" stroke-width="3"/><circle cx="163" cy="227" r="5" fill="#ff4d5e"/><rect x="173" y="224" width="24" height="6" rx="3" fill="#8a97b0"/><circle cx="163" cy="245" r="5" fill="#ffb547"/><rect x="173" y="242" width="24" height="6" rx="3" fill="#8a97b0"/><circle cx="163" cy="263" r="5" fill="#3ee6c4"/><rect x="173" y="260" width="24" height="6" rx="3" fill="#8a97b0"/>
+<text x="177" y="334" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#e9f1ff" text-anchor="middle" >Check before you buy</text>
+<text x="177" y="366" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="middle" >Paste a token. Get a red, amber</text>
+<text x="177" y="388" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="middle" >or green answer in seconds.</text>
+<path d="M310 280 H326" stroke="#8a97b0" stroke-width="3" marker-end="url(#b)"/>
+<rect x="330" y="130" width="258" height="300" rx="18" fill="#111b2e"/>
+<circle cx="366" cy="166" r="18" fill="#3ee6c4" fill-opacity=".18"/>
+<text x="366" y="173" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#3ee6c4" text-anchor="middle" >2</text>
+<rect x="425" y="223" width="68" height="50" rx="10" fill="none" stroke="#3ee6c4" stroke-width="3"/><path d="M443 223 v-12 a16 16 0 0 1 32 0 v12" fill="none" stroke="#3ee6c4" stroke-width="3"/><circle cx="459" cy="247" r="6" fill="#3ee6c4"/>
+<text x="459" y="334" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#e9f1ff" text-anchor="middle" >Pack your parachute</text>
+<text x="459" y="366" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="middle" >Approve a ready-made sale in your</text>
+<text x="459" y="388" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="middle" >own wallet. Nothing is sent yet.</text>
+<path d="M592 280 H608" stroke="#8a97b0" stroke-width="3" marker-end="url(#b)"/>
+<rect x="612" y="130" width="258" height="300" rx="18" fill="#111b2e"/>
+<circle cx="648" cy="166" r="18" fill="#ffb547" fill-opacity=".18"/>
+<text x="648" y="173" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#ffb547" text-anchor="middle" >3</text>
+<path d="M701 245 Q741 209 781 245 Q741 281 701 245z" fill="none" stroke="#ffb547" stroke-width="3"/><circle cx="741" cy="245" r="12" fill="#ffb547"/>
+<text x="741" y="334" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#e9f1ff" text-anchor="middle" >Parachute keeps watch</text>
+<text x="741" y="366" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="middle" >Every 20 seconds it checks if</text>
+<text x="741" y="388" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="middle" >money is leaving the pool.</text>
+<path d="M874 280 H890" stroke="#8a97b0" stroke-width="3" marker-end="url(#b)"/>
+<rect x="894" y="130" width="258" height="300" rx="18" fill="#111b2e"/>
+<circle cx="930" cy="166" r="18" fill="#ff4d5e" fill-opacity=".18"/>
+<text x="930" y="173" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#ff4d5e" text-anchor="middle" >4</text>
+<path d="M983 241 C983 201 1063 201 1063 241 Q1043 233 1023 241 Q1003 233 983 241z" fill="#ff4d5e"/><path d="M985 241 L1023 275 L1061 241 M1023 241 V275" stroke="#e9f1ff" stroke-opacity=".6" stroke-width="2" fill="none"/><rect x="1016" y="273" width="14" height="12" rx="3" fill="#e9f1ff"/>
+<text x="1023" y="334" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#e9f1ff" text-anchor="middle" >Ripcord!</text>
+<text x="1023" y="366" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="middle" >When danger crosses your line, the</text>
+<text x="1023" y="388" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8a97b0" text-anchor="middle" >sale goes through and you're told why.</text>
+<text x="600" y="474" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#8a97b0" text-anchor="middle" >Want to try it first? Shadow mode runs all four steps on any wallet without signing or sending anything.</text>
+</svg>

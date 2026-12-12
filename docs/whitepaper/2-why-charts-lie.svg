@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 644" width="1200" height="644" role="img" aria-label="The price stays the same while your exit shrinks">
+<title>The price stays the same while your exit shrinks</title>
+<rect width="1200" height="644" rx="24" fill="#0b1220"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#e9f1ff" text-anchor="start" >Why the price chart can't warn you</text>
+<text x="48" y="100" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8a97b0" text-anchor="start" >If the creator takes out the same share of both sides of the pool, the price stays exactly the same.</text>
+<text x="48" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8a97b0" text-anchor="start" >But there's far less money left in the pool for you to sell into.</text>
+<rect x="48" y="154" width="492" height="400" rx="18" fill="#111b2e"/>
+<text x="76" y="196" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e9f1ff" text-anchor="start" >Before</text>
+<rect x="76" y="216" width="436" height="160" rx="18" fill="#0e1729" stroke="#33405c" stroke-width="2"/><rect x="79" y="242" width="430" height="131.0" rx="14" fill="#3ee6c4" fill-opacity=".45"/>
+<text x="76" y="414" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#e9f1ff" text-anchor="start" >100 SOL in the pool</text>
+<text x="76" y="448" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#8a97b0" text-anchor="start" >Price on the chart</text>
+<text x="512" y="448" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="700" fill="#7cc4ff" text-anchor="end" >0.0001 SOL</text>
+<text x="76" y="494" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#8a97b0" text-anchor="start" >Your 200,000 tokens sell for</text>
+<text x="512" y="494" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#e9f1ff" text-anchor="end" >16.7 SOL</text>
+<rect x="660" y="154" width="492" height="400" rx="18" fill="#111b2e"/>
+<text x="688" y="196" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e9f1ff" text-anchor="start" >After the creator pulls 90%</text>
+<rect x="688" y="216" width="436" height="160" rx="18" fill="#0e1729" stroke="#33405c" stroke-width="2"/><rect x="691" y="363.6" width="430" height="9.399999999999999" rx="14" fill="#ff4d5e" fill-opacity=".45"/>
+<text x="688" y="414" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#e9f1ff" text-anchor="start" >10 SOL in the pool</text>
+<text x="688" y="448" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#8a97b0" text-anchor="start" >Price on the chart</text>
+<text x="1124" y="448" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="700" fill="#7cc4ff" text-anchor="end" >0.0001 SOL</text>
+<text x="688" y="494" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#8a97b0" text-anchor="start" >Your 200,000 tokens sell for</text>
+<text x="1124" y="494" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#ff4d5e" text-anchor="end" >6.7 SOL</text>
+<path d="M552 354 H648" stroke="#8a97b0" stroke-width="3" marker-end="url(#a)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a97b0"/></marker></defs>
+<text x="600" y="584" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#e9f1ff" text-anchor="middle" >Same price. 60% less money for you. A price alert would never go off. Parachute watches the money in the pool instead.</text>
+<text x="600" y="614" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#8a97b0" text-anchor="middle" >Simple example, before fees.</text>
+</svg>

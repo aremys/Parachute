@@ -1,0 +1,21 @@
+{
+  "name": "parachute",
+  "version": "0.1.0",
+  "description": "A non-custodial rug-exit agent for Solana long-tail tokens, driven by CoinGecko onchain data.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "telegram-id": "node scripts/telegram-chat-id.js",
+    "check": "node scripts/check-setup.js",
+    "nonce-proof": "node scripts/nonce-proof.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  }
+}

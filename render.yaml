@@ -1,0 +1,31 @@
+# One-click hosting on Render (https://render.com): New > Blueprint > pick this repo.
+# Secrets are entered in Render's dashboard, never committed.
+services:
+  - type: web
+    name: parachute
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: COINGECKO_PLAN
+        value: pro
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: SOLANA_RPC_URL
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: JUPITER_API_KEY
+        sync: false
+      - key: POLL_SECONDS
+        value: 20
+      - key: RISK_THRESHOLD
+        value: 60
+      - key: CONFIRM_POLLS
+        value: 2

@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Parachute · the exit that's already signed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#04070d; --ink2:#0a1220; --glass:rgba(255,255,255,.04); --edge:rgba(255,255,255,.09);
+    --text:#e9f1ff; --dim:#7d8aa3; --faint:#4a5670;
+    --calm:#3ee6c4; --warn:#ffb547; --hot:#ff4d5e; --sky:#7cc4ff;
+    --mono:'JetBrains Mono',ui-monospace,Consolas,monospace; --sans:'Space Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#10203a 0%,var(--ink) 60%);color:var(--text);font:15px/1.5 var(--sans);overflow:hidden}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:var(--sky)}
+
+  /* top bar */
+  .top{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;gap:18px;padding:0 28px;z-index:20}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.18em;font-size:14px}
+  .brand svg{width:26px;height:26px}
+  .pill{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--edge);color:var(--dim);background:var(--glass)}
+  .pill.live{color:var(--calm);border-color:rgba(62,230,196,.35)} .pill.warn{color:var(--warn);border-color:rgba(255,181,71,.35)} .pill.hot{color:var(--hot);border-color:rgba(255,77,94,.4)}
+  .spacer{flex:1}
+  .btn{white-space:nowrap;border:1px solid var(--edge);background:var(--glass);padding:9px 16px;border-radius:10px;transition:.2s}
+  .btn:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.07)}
+  .btn.primary{background:var(--text);color:var(--ink);border-color:var(--text);font-weight:600}
+  .btn.primary:hover{background:#fff}
+  .btn.danger{color:var(--hot);border-color:rgba(255,77,94,.35)}
+  .btn:disabled{opacity:.45;cursor:wait}
+
+  /* stage */
+  #stage{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
+  .hud{position:fixed;pointer-events:none;z-index:5}
+  .hud *{pointer-events:auto}
+
+  /* headline over the reservoir */
+  .headline{left:50%;top:88px;transform:translateX(-50%);text-align:center;width:min(760px,90vw)}
+  .headline .sym{font:600 13px var(--mono);letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  .headline h1{margin:6px 0 0;font-size:clamp(26px,3.4vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+  .headline h1 em{font-style:normal;color:var(--calm)}
+  .headline h1 em.warn{color:var(--warn)} .headline h1 em.hot{color:var(--hot)}
+  .headline p{margin:10px auto 0;color:var(--dim);max-width:560px}
+
+  /* the two truths: price vs depth */
+  .truths{left:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;width:230px}
+  .truth{border:1px solid var(--edge);background:rgba(6,12,22,.6);backdrop-filter:blur(10px);border-radius:14px;padding:14px 16px}
+  .truth .k{font:500 11px var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+  .truth .v{font-size:26px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+  .truth .s{font:12px var(--mono);color:var(--dim)}
+  .truth.says .v{color:var(--sky)}
+  .vs{font:500 11px var(--mono);color:var(--faint);text-align:center;letter-spacing:.2em}
+
+  /* altimeter */
+  .alti{right:28px;top:50%;transform:translateY(-50%);width:170px;height:min(440px,58vh)}
+  .alti .label{font:500 11px var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase;text-align:right;margin-bottom:8px}
+  .alti .num{font-size:54px;font-weight:700;line-height:1;text-align:right;font-variant-numeric:tabular-nums;transition:color .4s}
+  .alti .of{font:12px var(--mono);color:var(--dim);text-align:right}
+
+  /* sensors */
+  .sensors{left:50%;bottom:142px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:min(1180px,94vw)}
+  .sensor{border:1px solid var(--edge);background:rgba(6,12,22,.62);backdrop-filter:blur(10px);border-radius:12px;padding:11px 13px;min-height:96px;transition:border-color .4s, transform .3s}
+  .sensor.on{border-color:rgba(255,181,71,.45)} .sensor.max{border-color:rgba(255,77,94,.6);transform:translateY(-3px)}
+  .sensor .t{display:flex;justify-content:space-between;font:500 11px var(--mono);letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+  .sensor .t b{color:var(--text);font-weight:500}
+  .sensor .meter{height:3px;background:rgba(255,255,255,.07);border-radius:2px;margin:8px 0;overflow:hidden}
+  .sensor .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--calm),var(--warn),var(--hot));background-size:300% 100%;transition:width .6s}
+  .sensor .d{font-size:12.5px;line-height:1.35}
+  .sensor .src{font:10.5px var(--mono);color:var(--faint);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* bottom rail: timeline + cords */
+  .rail{left:0;right:0;bottom:0;height:126px;display:grid;grid-template-columns:1fr 340px;gap:18px;padding:0 28px 18px;align-items:end}
+  .timeline{height:72px;border-top:1px solid var(--edge);position:relative}
+  .timeline svg{width:100%;height:100%;display:block}
+  .timeline .legend{position:absolute;top:-22px;left:0;font:11px var(--mono);color:var(--dim);display:flex;gap:16px}
+  .timeline .legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
+  .cords{font:12px var(--mono);color:var(--dim)}
+  .cord{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed var(--edge)}
+  .cord .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+  .cord .dot.ok{background:var(--calm);box-shadow:0 0 10px var(--calm)} .cord .dot.bad{background:var(--hot);box-shadow:0 0 10px var(--hot)}
+  .cord span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+
+  /* empty state */
+  .empty{left:50%;top:clamp(84px,13vh,130px);transform:translateX(-50%);text-align:center;width:min(680px,90vw)}
+  .empty h1{font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.03em;margin:0}
+  .empty h1 span{background:linear-gradient(90deg,var(--sky),var(--calm));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .empty p{color:var(--dim);font-size:17px;max-width:540px;margin:16px auto 24px}
+  .empty .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .empty .btn{padding:13px 22px;font-size:15px}
+
+  .pfbar{display:flex;gap:8px;max-width:560px;margin:0 auto;padding:6px;border:1px solid var(--edge);border-radius:14px;background:rgba(6,12,22,.7);backdrop-filter:blur(10px)}
+  .pfbar input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--text);font:14px var(--mono);padding:0 10px}
+  .pfbar .btn{padding:11px 18px}
+  .row.small{margin-top:14px;gap:22px}
+  .link{background:none;border:0;color:var(--dim);font-size:14px;padding:4px} .link:hover{color:var(--text)}
+  .pf{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;background:rgba(2,4,8,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+  .pf.on{opacity:1;pointer-events:auto}
+  .pf .card{width:min(640px,94vw);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#0c1626,#070c16);border:1px solid var(--edge);border-radius:18px;padding:24px 26px}
+  .pf .k{font:500 11px var(--mono);letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  .pf h2{margin:6px 0 4px;font-size:28px;letter-spacing:-.02em}
+  .pf .verdict{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:6px 12px;border-radius:999px;margin:6px 0 16px}
+  .pf .verdict.red{background:rgba(255,77,94,.12);color:var(--hot)} .pf .verdict.amber{background:rgba(255,181,71,.12);color:var(--warn)} .pf .verdict.green{background:rgba(62,230,196,.12);color:var(--calm)}
+  .pf ul{list-style:none;margin:0;padding:0}
+  .pf li{display:grid;grid-template-columns:14px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--edge)}
+  .pf li i{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--faint)}
+  .pf li i.red{background:var(--hot);box-shadow:0 0 10px var(--hot)} .pf li i.amber{background:var(--warn)} .pf li i.green{background:var(--calm)}
+  .pf li b{display:block;font-weight:600} .pf li span{color:var(--dim);font-size:14px}
+  .pf li small{display:block;font:10.5px var(--mono);color:var(--faint);margin-top:2px}
+  .pf .note{border:0;padding:0;margin:14px 0}
+  .pf .actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  /* setup drawer */
+  .scrim{position:fixed;inset:0;background:rgba(2,4,8,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s;z-index:30}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:linear-gradient(180deg,#0c1626,#070c16);border-left:1px solid var(--edge);transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:31;display:flex;flex-direction:column}
+  body.setup .scrim{opacity:1;pointer-events:auto} body.setup .drawer{transform:none}
+  .drawer header{padding:22px 26px 10px;display:flex;align-items:center;justify-content:space-between}
+  .drawer h2{margin:0;font-size:22px;letter-spacing:-.01em}
+  .tabs{display:flex;margin:6px 26px 0;border:1px solid var(--edge);border-radius:12px;padding:4px;gap:4px}
+  .tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;color:var(--dim);font-weight:500}
+  .tabs button.on{background:rgba(255,255,255,.08);color:var(--text)}
+  .tabs small{display:block;font:11px var(--mono);color:var(--faint);font-weight:400}
+  .pane{padding:18px 26px;overflow:auto;flex:1;display:none} .pane.on{display:block}
+  .field{margin-bottom:16px}
+  .field label{display:block;font:500 11px var(--mono);letter-spacing:.1em;color:var(--dim);text-transform:uppercase;margin-bottom:7px}
+  .field input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--text);font:14px var(--mono);outline:none;transition:.2s}
+  .field input:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(124,196,255,.15)}
+  .field .inline{display:flex;gap:8px} .field .inline input{flex:1}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chips button{border:1px solid var(--edge);background:var(--glass);border-radius:999px;padding:4px 11px;font:12px var(--mono);color:var(--dim)}
+  .chips button:hover{color:var(--text)}
+  .slider{display:flex;align-items:center;gap:12px} .slider input{flex:1;accent-color:var(--sky);padding:0;border:0;background:none}
+  .slider output{font:500 14px var(--mono);width:52px;text-align:right}
+  .toggle{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--edge);border-radius:10px;padding:12px 14px;margin-bottom:16px}
+  .toggle input{accent-color:var(--warn);width:18px;height:18px}
+  .toggle .n{display:flex;align-items:center;gap:8px} .toggle .n input[type=number]{width:60px;padding:6px 8px;border-radius:8px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--text);font:13px var(--mono)}
+  .note{font-size:13px;color:var(--dim);line-height:1.55;border-left:2px solid var(--edge);padding-left:12px;margin:6px 0 18px}
+  .go{width:100%;padding:14px;font-size:15px}
+  .log{list-style:none;padding:0;margin:18px 0 0;font:12.5px var(--mono)}
+  .log li{padding:7px 0 7px 22px;position:relative;color:var(--dim)}
+  .log li:before{content:'';position:absolute;left:4px;top:13px;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
+  .log li.now{color:var(--text)} .log li.now:before{border-color:var(--sky);animation:pulse 1s infinite}
+  .log li.done{color:var(--calm)} .log li.done:before{background:var(--calm);border-color:var(--calm)}
+  .log li.err{color:var(--hot)} .log li.err:before{background:var(--hot);border-color:var(--hot)}
+  @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(124,196,255,.25)}}
+
+  /* deploy moment */
+  .deploy{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(800px 600px at 50% 30%,rgba(16,48,52,.97),rgba(3,6,11,.98) 70%);opacity:0;pointer-events:none;transition:opacity .6s}
+  .deploy.on{opacity:1;pointer-events:auto}
+  .deploy svg.canopy{width:min(340px,70vw);transform-origin:50% 100%;transform:scale(.1,.02) translateY(200px);opacity:0}
+  .deploy.on svg.canopy{animation:open 1.4s cubic-bezier(.2,1.4,.4,1) .2s forwards}
+  @keyframes open{0%{transform:scale(.1,.02) translateY(200px);opacity:0}40%{opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+  .deploy .k{font:500 12px var(--mono);letter-spacing:.24em;color:var(--calm);text-transform:uppercase;margin-top:18px}
+  .deploy h1{font-size:clamp(34px,5vw,60px);margin:6px 0;letter-spacing:-.03em}
+  .deploy p{color:var(--dim);max-width:560px;margin:6px auto}
+  .deploy .proof{font:12.5px var(--mono);color:var(--text);margin:16px auto;max-width:620px;text-align:left;border:1px solid var(--edge);border-radius:12px;padding:14px 16px;background:rgba(0,0,0,.35)}
+  .deploy .proof div{padding:3px 0}
+  .deploy .row{display:flex;gap:10px;justify-content:center;margin-top:10px}
+
+  .credit{position:fixed;right:28px;top:74px;font:11px var(--mono);color:var(--faint);z-index:6}
+  .credit a{color:var(--dim);text-decoration:none}
+  .hidden{display:none!important}
+  @media (max-width:640px){.top{padding:0 14px;gap:8px}#connect{display:none}.credit{top:64px;right:14px}}
+  @media (max-width:980px){.truths{display:none}.sensors{grid-template-columns:repeat(2,1fr);bottom:142px}.alti{right:14px;width:90px}.alti .num{font-size:40px}.rail{grid-template-columns:1fr}.cords{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 14c0-6 6-10 13-10s13 4 13 10c-2-1.5-4-1.5-6.5 0-2.5-1.5-4-1.5-6.5 0-2.5-1.5-4-1.5-6.5 0C7 12.5 5 12.5 3 14z"/><path d="M4 14l10 12M28 14l-10 12M16 14v12"/><rect x="13" y="25" width="6" height="4" rx="1"/></svg>
+    PARACHUTE
+  </div>
+  <span class="pill" id="modePill">idle</span>
+  <div class="spacer"></div>
+  <button class="btn" id="connect">Connect wallet</button>
+  <button class="btn primary" id="openSetup">Protect a token</button>
+</div>
+<div class="credit">Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a></div>
+
+<!-- empty state -->
+<div class="hud empty" id="empty">
+  <h1>Price lies.<br/><span>Liquidity doesn't.</span></h1>
+  <p>Most Solana rugs are one sudden liquidity pull. Parachute checks a token before you buy. While you hold, it watches the pool's depth, not the chart, with your exit already signed.</p>
+  <form class="pfbar" id="pfForm">
+    <input id="pfMint" placeholder="Token name, address or link, e.g. bonk" autocomplete="off" spellcheck="false" />
+    <button class="btn primary" type="submit" id="pfGo">Check it</button>
+  </form>
+  <div class="row small">
+    <button class="link" type="button" onclick="openSetup('shadow')">Watch any wallet →</button>
+    <button class="link" type="button" onclick="openSetup('live')">Arm with my wallet →</button>
+  </div>
+</div>
+
+<!-- live view -->
+<div class="hud headline hidden" id="headline">
+  <div class="sym" id="hSym">—</div>
+  <h1 id="hText">Watching.</h1>
+  <p id="hSub"></p>
+</div>
+
+<div class="hud truths hidden" id="truths">
+  <div class="truth says">
+    <div class="k">The chart says</div>
+    <div class="v" id="tPrice">—</div>
+    <div class="s" id="tPriceSub">price · 5m</div>
+  </div>
+  <div class="vs">— VS —</div>
+  <div class="truth">
+    <div class="k">The pool says</div>
+    <div class="v" id="tDepth">—</div>
+    <div class="s" id="tDepthSub">depth vs peak</div>
+  </div>
+</div>
+
+<div class="hud alti hidden" id="alti">
+  <div class="label">Risk</div>
+  <div class="num" id="aNum">0</div>
+  <div class="of" id="aOf">/ 100 · ripcord at 60</div>
+</div>
+
+<div class="hud sensors hidden" id="sensors"></div>
+
+<div class="hud rail hidden" id="rail">
+  <div class="timeline">
+    <div class="legend"><span><i style="background:var(--sky)"></i>price</span><span><i style="background:var(--calm)"></i>pool depth</span><span><i style="background:var(--hot);height:1px"></i>risk</span></div>
+    <svg id="tl" preserveAspectRatio="none"></svg>
+  </div>
+  <div class="cords" id="cords"></div>
+</div>
+
+<!-- setup drawer -->
+<div class="scrim" onclick="closeSetup()"></div>
+<aside class="drawer" aria-label="Protect a token">
+  <header><h2>Protect a token</h2><button class="btn" onclick="closeSetup()" aria-label="Close">✕</button></header>
+  <div class="tabs">
+    <button id="tabShadow" onclick="tab('shadow')">Shadow<small>any wallet · no signing</small></button>
+    <button id="tabLive" onclick="tab('live')">Live<small>your wallet · real exit</small></button>
+  </div>
+
+  <div class="pane" id="paneShadow">
+    <div class="field"><label>Token mint</label><input id="smint" placeholder="Paste a Solana token mint" />
+      <div class="chips"><button data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button><button data-mint="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</button><button data-mint="7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr">POPCAT</button></div>
+    </div>
+    <div class="field"><label>Wallet to watch</label>
+      <div class="inline"><input id="swallet" placeholder="Any wallet that holds it" /><button class="btn" id="suggest">Find holder</button></div>
+    </div>
+    <div class="field"><label>Worst fill you'd accept</label>
+      <div class="slider"><input type="range" id="sfloor" min="5" max="95" value="50" oninput="sfo.value='−'+this.value+'%'"><output id="sfo">−50%</output></div>
+    </div>
+    <label class="toggle"><span>Demo ripcord <small style="color:var(--dim)">(fires on low risk, for a live demo)</small></span><span class="n"><input type="number" id="sdemoVal" value="5"><input type="checkbox" id="sdemo"></span></label>
+    <p class="note">Parachute builds real Jupiter exits for this wallet and proves them with mainnet simulation. Nothing is signed or sent.</p>
+    <button class="btn primary go" id="sarm">Start watching</button>
+    <ul class="log" id="ssteps"></ul>
+  </div>
+
+  <div class="pane" id="paneLive">
+    <div class="field"><label>Token mint (one you hold)</label><input id="mint" placeholder="Paste a Solana token mint" /></div>
+    <div class="field"><label>Worst fill you'd accept</label>
+      <div class="slider"><input type="range" id="floor" min="5" max="95" value="50" oninput="lfo.value='−'+this.value+'%'"><output id="lfo">−50%</output></div>
+    </div>
+    <label class="toggle"><span>Demo ripcord</span><span class="n"><input type="number" id="demoVal" value="5"><input type="checkbox" id="demo"></span></label>
+    <p class="note">You sign up to two exits that share one durable nonce. The agent can broadcast exactly one of them, and it can't change the amount, route or destination. Your keys never leave your wallet.</p>
+    <button class="btn primary go" id="arm">Connect a wallet first</button>
+    <ul class="log" id="steps"></ul>
+  </div>
+</aside>
+
+<!-- pre-flight result -->
+<div class="pf" id="pf" onclick="if(event.target===this)closePf()">
+  <div class="card" id="pfCard"></div>
+</div>
+
+<!-- deploy moment -->
+<div class="deploy" id="deploy">
+  <svg class="canopy" viewBox="0 0 200 170" fill="none">
+    <defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#3ee6c4"/></linearGradient></defs>
+    <path d="M10 70C10 30 50 6 100 6s90 24 90 64c-12-9-24-9-37 0-13-9-27-9-40 0-13-9-27-9-40 0-13-9-25-9-37 0z" fill="url(#cg)" opacity=".95"/>
+    <path d="M47 70C47 35 70 8 100 6M153 70C153 35 130 8 100 6M100 6v64" stroke="#04070d" stroke-opacity=".25" stroke-width="2"/>
+    <path d="M12 70l80 78M188 70l-80 78M50 70l45 78M150 70l-45 78" stroke="#e9f1ff" stroke-opacity=".5"/>
+    <rect x="88" y="146" width="24" height="20" rx="4" fill="#e9f1ff"/>
+  </svg>
+  <div class="k" id="dK">Parachute deployed</div>
+  <h1 id="dH">Exited.</h1>
+  <p id="dP"></p>
+  <div class="proof" id="dProof"></div>
+  <div class="row"><button class="btn" onclick="hideDeploy()">Back to the pool</button><a class="btn primary hidden" id="dTx" target="_blank" rel="noopener">View transaction</a></div>
+</div>
+
+<script type="module">
+import { Transaction, VersionedTransaction } from 'https://esm.sh/@solana/web3.js@1.98.0';
+
+const $ = (id) => document.getElementById(id);
+const b64ToBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+const bytesToB64 = (bytes) => { let s = ''; bytes.forEach((b) => (s += String.fromCharCode(b))); return btoa(s); };
+const api = async (path, body) => {
+  const res = await fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error || res.statusText);
+  return json;
+};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const usd = (x) => x == null ? '—' : x >= 1e6 ? '$' + (x / 1e6).toFixed(2) + 'M' : x >= 1e3 ? '$' + (x / 1e3).toFixed(1) + 'k' : x >= 1 ? '$' + x.toFixed(2) : '$' + Number(x).toPrecision(3);
+const t = (iso) => iso ? new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+/* ---------------- drawer ---------------- */
+window.openSetup = (which = 'shadow') => { tab(which); document.body.classList.add('setup'); };
+window.closeSetup = () => document.body.classList.remove('setup');
+window.tab = (w) => {
+  $('tabShadow').classList.toggle('on', w === 'shadow'); $('tabLive').classList.toggle('on', w === 'live');
+  $('paneShadow').classList.toggle('on', w === 'shadow'); $('paneLive').classList.toggle('on', w === 'live');
+};
+$('openSetup').onclick = () => openSetup('shadow');
+document.querySelectorAll('.chips button').forEach((b) => (b.onclick = () => { $('smint').value = b.dataset.mint; }));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSetup(); hideDeploy(); window.closePf && closePf(); } });
+
+const logStep = (list, text, cls = 'now') => { const li = document.createElement('li'); li.className = cls; li.textContent = text; $(list).appendChild(li); return li; };
+
+/* ---------------- wallet ---------------- */
+let provider = null, owner = null;
+const getProvider = () => window.phantom?.solana?.isPhantom ? window.phantom.solana : window.solflare?.isSolflare ? window.solflare : window.solana || null;
+$('connect').onclick = async () => {
+  provider = getProvider();
+  if (!provider) return alert('Install Phantom or Solflare, then reload this page. Shadow mode works without a wallet.');
+  const r = await provider.connect();
+  owner = (r?.publicKey || provider.publicKey).toString();
+  $('connect').textContent = owner.slice(0, 4) + '…' + owner.slice(-4);
+  $('arm').disabled = false; $('arm').textContent = 'Sign exits & arm';
+};
+
+
+/* ---------------- pre-flight check ---------------- */
+window.closePf = () => $('pf').classList.remove('on');
+$('pfForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const mint = $('pfMint').value.trim(); if (!mint) return;
+  $('pfGo').disabled = true; $('pfGo').textContent = 'Checking…';
+  try {
+    const r = await api('/api/preflight/' + encodeURIComponent(mint));
+    const srcs = [...new Map(r.checks.map((c) => [c.source?.endpoint, c.source])).values()].filter((x) => x?.endpoint);
+    const items = (r.flags || []).map((f) => `<li><i class="${f.level}"></i><div><b>${esc(f.text)}</b></div></li>`).join('');
+    $('pfCard').innerHTML = `
+      <div class="k">Pre-flight check</div>
+      <h2>${esc(r.token.symbol || r.token.name || '')}</h2>
+      <div class="verdict ${r.verdict}">${esc(r.headline)}</div>
+      <p style="margin:0 0 14px;color:var(--dim)">${esc(r.summary)}</p>
+      ${items ? `<ul>${items}</ul>` : ''}
+      <p class="note">Not a guarantee. Data by CoinGecko API.</p>
+      <div class="actions"><button class="btn" onclick="closePf()">Close</button><button class="btn primary" onclick="closePf();document.getElementById('smint').value='${esc(r.mint)}';openSetup('shadow')">Watch it</button></div>`;
+    $('pf').classList.add('on');
+  } catch (err) { alert(err.message); }
+  $('pfGo').disabled = false; $('pfGo').textContent = 'Check it';
+};
+
+/* ---------------- shadow mode ---------------- */
+$('suggest').onclick = async () => {
+  const mint = $('smint').value.trim(); if (!mint) return alert('Pick a token first.');
+  $('suggest').disabled = true; $('suggest').textContent = 'Searching…';
+  try { $('swallet').value = (await api('/api/suggest-wallet?mint=' + encodeURIComponent(mint))).address; }
+  catch (e) { alert(e.message); }
+  $('suggest').disabled = false; $('suggest').textContent = 'Find holder';
+};
+$('sarm').onclick = async () => {
+  const mint = $('smint').value.trim(), wallet = $('swallet').value.trim();
+  if (!mint || !wallet) return alert('Add a token and a wallet.');
+  $('sarm').disabled = true; $('ssteps').innerHTML = '';
+  const s = logStep('ssteps', 'Reading the pool on CoinGecko, building Jupiter exits, simulating on mainnet…');
+  try {
+    const r = await api('/api/arm-shadow', { owner: wallet, mint, floorPct: Number($('sfloor').value), demoThreshold: $('sdemo').checked ? Number($('sdemoVal').value) : null });
+    s.className = 'done'; s.textContent = `Watching ${r.balance.ui.toLocaleString()} ${r.token.symbol}`;
+    r.checks.forEach((c) => logStep('ssteps', c.ok ? `${c.route} → would return ${(c.receivedLamports / 1e9).toFixed(4)} SOL` : `${c.route} → simulation failed`, c.ok ? 'done' : 'err'));
+    setTimeout(closeSetup, 1200); refresh();
+  } catch (e) { s.className = 'err'; s.textContent = e.message; }
+  $('sarm').disabled = false;
+};
+
+/* ---------------- live mode ---------------- */
+$('arm').disabled = true;
+$('arm').onclick = async () => {
+  const mint = $('mint').value.trim(); if (!mint) return alert('Paste a token mint.');
+  $('arm').disabled = true; $('steps').innerHTML = '';
+  let s;
+  try {
+    s = logStep('steps', 'Reading CoinGecko pools and your balance…');
+    const prep = await api('/api/prepare', { owner, mint });
+    s.className = 'done'; s.textContent = `${prep.balance.ui} ${prep.token.symbol} · pool ${prep.pool.name} (${usd(prep.pool.reserveUsd)})`;
+    s = logStep('steps', 'Approve the nonce account (≈0.0015 SOL, refundable)…');
+    const sent = await provider.signAndSendTransaction(Transaction.from(b64ToBytes(prep.nonce.txBase64)));
+    s.className = 'done'; s.textContent = 'Nonce account created';
+    s = logStep('steps', 'Building exit routes with Jupiter…');
+    let built, tries = 0;
+    for (;;) {
+      try { built = await api('/api/build-exits', { owner, mint, amount: prep.balance.raw, noncePubkey: prep.nonce.noncePubkey, floorPct: Number($('floor').value) }); break; }
+      catch (e) { if (!/Nonce account not found/.test(e.message) || ++tries > 15) throw e; await sleep(2000); }
+    }
+    s.className = 'done'; s.textContent = built.exits.length + ' exit(s): ' + built.exits.map((e) => e.route).join(' | ');
+    s = logStep('steps', 'Sign the exits. Nothing is sent now.');
+    const signed = await provider.signAllTransactions(built.exits.map((e) => VersionedTransaction.deserialize(b64ToBytes(e.txBase64))));
+    s.className = 'done'; s.textContent = 'Exits signed';
+    s = logStep('steps', 'Verifying and arming…');
+    await api('/api/arm', {
+      owner, mint, noncePubkey: prep.nonce.noncePubkey, amount: prep.balance.raw, decimals: prep.balance.decimals,
+      pool: prep.pool, token: prep.token, tokenSource: prep.tokenSource,
+      exits: built.exits.map((e, i) => ({ route: e.route, minOutLamports: e.minOutLamports, signed: bytesToB64(signed[i].serialize()) })),
+      demoThreshold: $('demo').checked ? Number($('demoVal').value) : null,
+    });
+    s.className = 'done'; s.textContent = 'Armed. The agent is watching.';
+    setTimeout(closeSetup, 1200); refresh();
+  } catch (e) { if (s) { s.className = 'err'; s.textContent = e.message; } else alert(e.message); }
+  $('arm').disabled = false;
+};
+
+window.disarm = async () => {
+  const st = await api('/api/status');
+  if (st.armed?.mode === 'shadow') { await api('/api/disarm-tx', {}); return refresh(); }
+  if (!provider) return alert('Connect the wallet that armed it first.');
+  const { txBase64 } = await api('/api/disarm-tx', {});
+  const r = await provider.signAndSendTransaction(Transaction.from(b64ToBytes(txBase64)));
+  await api('/api/disarmed', { sig: (r.signature || r).toString() });
+  refresh();
+};
+window.healthNow = async () => { await api('/api/health', {}); refresh(); };
+
+/* ---------------- the reservoir ---------------- */
+const cv = $('stage'), cx = cv.getContext('2d');
+let W, H, DPR;
+const resize = () => { DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+addEventListener('resize', resize); resize();
+
+const view = { idle: true, level: 0.62, targetLevel: 0.62, risk: 0, targetRisk: 0, threshold: 60, armed: false, sells: 0, buys: 0, peakLabel: '' };
+const bubbles = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.4, v: .2 + Math.random() * .6, sell: Math.random() < .3 }));
+const lerp = (a, b, k) => a + (b - a) * k;
+const mix = (c1, c2, k) => c1.map((v, i) => Math.round(lerp(v, c2[i], k)));
+const CALM = [62, 230, 196], WARN = [255, 181, 71], HOT = [255, 77, 94];
+const riskColor = (r) => r < .5 ? mix(CALM, WARN, r / .5) : mix(WARN, HOT, (r - .5) / .5);
+
+function vessel() {
+  if (view.idle) {
+    const r = $('empty').getBoundingClientRect();
+    const top = r.bottom + 36, bottom = H - 48;
+    const w = Math.min(460, W * .5), h = bottom - top;
+    return h < 110 ? null : { x: (W - w) / 2, y: top, w, h };
+  }
+  const top = 268, bottom = H - (W < 980 ? 420 : 290);
+  const w = Math.min(560, W * .42), h = Math.max(140, bottom - top);
+  return { x: (W - w) / 2, y: top, w, h };
+}
+
+function draw(ts) {
+  const time = ts / 1000;
+  if (view.idle) {
+    const c = time % 12; // 0-3 full, 3-7 drain, 7-10 hold, 10-12 refill
+    view.targetLevel = c < 3 ? .92 : c < 7 ? .92 - .55 * ((c - 3) / 4) : c < 10 ? .37 : .37 + .55 * ((c - 10) / 2);
+    view.targetRisk = c < 3 ? 6 : c < 7 ? 6 + 70 * ((c - 3) / 4) : c < 10 ? 76 : 76 - 70 * ((c - 10) / 2);
+    view.threshold = 60;
+  }
+  view.level = lerp(view.level, view.targetLevel, view.idle ? .08 : .03);
+  view.risk = lerp(view.risk, view.targetRisk, .05);
+  const r = view.risk / 100, col = riskColor(Math.min(r / Math.max(view.threshold / 100, .01), 1));
+  cx.clearRect(0, 0, W, H);
+
+  // stars of the sky
+  cx.fillStyle = 'rgba(180,210,255,.35)';
+  for (let i = 0; i < 60; i++) { const sx = (i * 997 % W), sy = (i * 571 % (H * .5)); cx.globalAlpha = .15 + .25 * Math.sin(time * .8 + i); cx.fillRect(sx, sy, 1.2, 1.2); }
+  cx.globalAlpha = 1;
+
+  const v = vessel();
+  if (!v) { requestAnimationFrame(draw); return; }
+  // glow
+  const g = cx.createRadialGradient(W / 2, v.y + v.h, 10, W / 2, v.y + v.h, v.w);
+  g.addColorStop(0, `rgba(${col},.18)`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+
+  // vessel glass
+  const rad = 28;
+  cx.save();
+  cx.beginPath(); cx.roundRect(v.x, v.y, v.w, v.h, [6, 6, rad, rad]); cx.clip();
+  cx.fillStyle = 'rgba(255,255,255,.025)'; cx.fillRect(v.x, v.y, v.w, v.h);
+
+  // grid lines (depth %)
+  cx.strokeStyle = 'rgba(255,255,255,.05)'; cx.lineWidth = 1;
+  for (let i = 1; i < 4; i++) { const yy = v.y + v.h * (i / 4); cx.beginPath(); cx.moveTo(v.x, yy); cx.lineTo(v.x + v.w, yy); cx.stroke(); }
+
+  // liquid
+  const lvl = Math.max(0.02, Math.min(1, view.level));
+  const surface = v.y + v.h * (1 - lvl * .92);
+  const amp = 3 + r * 16, chop = 1 + r * 3;
+  const wave = (x, ph, a) => surface + Math.sin(x / v.w * Math.PI * 2 * chop + time * (1.2 + r * 3) + ph) * a + Math.sin(x / v.w * Math.PI * 5 + time * 2.1 + ph) * a * .35;
+  for (let layer = 0; layer < 2; layer++) {
+    cx.beginPath(); cx.moveTo(v.x, v.y + v.h);
+    for (let x = 0; x <= v.w; x += 6) cx.lineTo(v.x + x, wave(x, layer * 2, amp * (layer ? .7 : 1)));
+    cx.lineTo(v.x + v.w, v.y + v.h); cx.closePath();
+    const lg = cx.createLinearGradient(0, surface, 0, v.y + v.h);
+    lg.addColorStop(0, `rgba(${col},${layer ? .35 : .55})`); lg.addColorStop(1, `rgba(${col},.06)`);
+    cx.fillStyle = lg; cx.fill();
+  }
+  // bubbles: buys rise, sells sink
+  const activity = Math.min(1, (view.buys + view.sells) / 30) * .8 + .2;
+  bubbles.forEach((b, i) => {
+    if (i / bubbles.length > activity) return;
+    const sell = i / bubbles.length < (view.sells / Math.max(view.buys + view.sells, 1)) * activity;
+    b.y += (sell ? 1 : -1) * b.v * .0025 * (1 + r * 2);
+    if (b.y < 0) b.y = 1; if (b.y > 1) b.y = 0;
+    const by = surface + (v.y + v.h - surface) * b.y, bx = v.x + b.x * v.w + Math.sin(time + i) * 4;
+    cx.beginPath(); cx.arc(bx, by, b.r, 0, Math.PI * 2);
+    cx.fillStyle = sell ? 'rgba(255,77,94,.55)' : 'rgba(233,241,255,.35)'; cx.fill();
+  });
+  cx.restore();
+
+  // glass outline
+  cx.strokeStyle = 'rgba(255,255,255,.16)'; cx.lineWidth = 1.5;
+  cx.beginPath(); cx.roundRect(v.x, v.y, v.w, v.h, [6, 6, rad, rad]); cx.stroke();
+
+  // peak mark
+  if (view.armed) {
+    const py = v.y + v.h * (1 - .92);
+    cx.setLineDash([5, 6]); cx.strokeStyle = 'rgba(233,241,255,.35)';
+    cx.beginPath(); cx.moveTo(v.x - 14, py); cx.lineTo(v.x + v.w + 14, py); cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle = 'rgba(233,241,255,.55)'; cx.font = '500 11px JetBrains Mono, monospace'; cx.textAlign = 'left';
+    cx.fillText('PEAK DEPTH ' + view.peakLabel, v.x + v.w + 20, py + 4);
+    cx.fillStyle = `rgb(${col})`;
+    cx.fillText(`NOW ${Math.round(lvl * 100)}%`, v.x + v.w + 20, surface + 4);
+  }
+
+  if (view.idle) {
+    // the story in one picture: price line stays flat while depth drains
+    const py = v.y + 22;
+    cx.setLineDash([6, 6]); cx.strokeStyle = 'rgba(124,196,255,.8)'; cx.lineWidth = 1.5;
+    cx.beginPath(); cx.moveTo(v.x - 10, py); cx.lineTo(v.x + v.w + 10, py); cx.stroke(); cx.setLineDash([]);
+    cx.font = '500 11px JetBrains Mono, monospace'; cx.textAlign = 'left';
+    const narrow = W < 760, lx = narrow ? v.x + 12 : v.x + v.w + 18;
+    cx.fillStyle = 'rgba(124,196,255,.95)'; cx.fillText(narrow ? 'PRICE · flat' : 'PRICE  $0.0000231  · flat', lx, narrow ? py - 8 : py + 4);
+    cx.fillStyle = `rgb(${col})`;
+    const drop = Math.max(0, (.92 - lvl) / .92);
+    cx.fillStyle = narrow ? 'rgba(233,241,255,.95)' : `rgb(${col})`;
+    const dy = Math.max(narrow ? surface - 10 : surface + 4, py + 22);
+    cx.fillText(`POOL DEPTH  ${drop > .01 ? '−' + Math.round(drop * 100) + '%' : 'full'}`, lx, dy);
+    if (view.risk >= view.threshold) { cx.fillStyle = narrow ? '#fff' : 'rgba(255,77,94,.95)'; cx.fillText('→ PARACHUTE EXITS', lx, dy + 18); }
+    requestAnimationFrame(draw); return;
+  }
+  // altimeter track (right)
+  const ax = W - 46, at = H * .5 - Math.min(440, H * .58) / 2 + 92, ah = Math.min(440, H * .58) - 110;
+  cx.strokeStyle = 'rgba(255,255,255,.12)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(ax, at); cx.lineTo(ax, at + ah); cx.stroke();
+  for (let i = 0; i <= 10; i++) { const yy = at + ah * (1 - i / 10); cx.beginPath(); cx.moveTo(ax - (i % 5 ? 4 : 9), yy); cx.lineTo(ax, yy); cx.stroke(); }
+  const ty = at + ah * (1 - view.threshold / 100);
+  cx.strokeStyle = 'rgba(255,77,94,.85)'; cx.beginPath(); cx.moveTo(ax - 16, ty); cx.lineTo(ax + 6, ty); cx.stroke();
+  cx.fillStyle = 'rgba(255,77,94,.9)'; cx.font = '500 10px JetBrains Mono, monospace'; cx.textAlign = 'right'; cx.fillText('RIPCORD', ax - 20, ty + 3);
+  const ny = at + ah * (1 - Math.min(view.risk, 100) / 100);
+  cx.fillStyle = `rgb(${col})`; cx.shadowColor = `rgb(${col})`; cx.shadowBlur = 14;
+  cx.beginPath(); cx.moveTo(ax + 2, ny); cx.lineTo(ax + 14, ny - 7); cx.lineTo(ax + 14, ny + 7); cx.closePath(); cx.fill(); cx.shadowBlur = 0;
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ---------------- timeline ---------------- */
+function timeline(hist, threshold) {
+  const svg = $('tl'), w = svg.clientWidth || 800, h = svg.clientHeight || 72;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  if (!hist?.length) { svg.innerHTML = ''; return; }
+  const n = hist.length, x = (i) => n === 1 ? w : (i / (n - 1)) * w;
+  const series = (vals) => { const mn = Math.min(...vals), mx = Math.max(...vals), sp = mx - mn || 1; return vals.map((v, i) => `${x(i).toFixed(1)},${(h - 6 - ((v - mn) / sp) * (h - 14)).toFixed(1)}`).join(' '); };
+  const price = hist.map((p) => p.priceUsd || 0), depth = hist.map((p) => p.reserveUsd && p.priceUsd ? p.reserveUsd / Math.sqrt(p.priceUsd) : 0);
+  const risk = hist.map((p, i) => `${x(i).toFixed(1)},${(h - (Math.min(p.score, 100) / 100) * h).toFixed(1)}`).join(' ');
+  svg.innerHTML = `
+    <line x1="0" x2="${w}" y1="${h - (threshold / 100) * h}" y2="${h - (threshold / 100) * h}" stroke="rgba(255,77,94,.35)" stroke-dasharray="3 5"/>
+    <polyline points="${risk}" fill="none" stroke="rgba(255,77,94,.7)" stroke-width="1"/>
+    <polyline points="${series(price)}" fill="none" stroke="#7cc4ff" stroke-width="1.6"/>
+    <polyline points="${series(depth)}" fill="none" stroke="#3ee6c4" stroke-width="2"/>`;
+}
+
+/* ---------------- deploy moment ---------------- */
+let shownFire = null;
+window.hideDeploy = () => $('deploy').classList.remove('on');
+function showDeploy(f, a) {
+  const sym = a?.token?.symbol || '';
+  $('dK').textContent = f.shadow ? 'Parachute would deploy · shadow mode' : 'Parachute deployed';
+  if (f.failed) {
+    $('dH').textContent = 'Ripcord pulled. No route landed.';
+    $('dP').textContent = 'Every pre-signed exit failed simulation. Sell manually if you can.';
+  } else if (f.shadow) {
+    $('dH').textContent = `Out at ${(f.receivedLamports / 1e9).toFixed(2)} SOL`;
+    $('dP').textContent = `Selling the ${sym} right now returns this, tested live on Solana. Shadow mode, so nothing was signed or sent.${a?.demo ? ' Demo ripcord: it fired early on purpose.' : ''}`;
+  } else {
+    $('dH').textContent = `Out of ${sym}.`;
+    $('dP').textContent = `The pre-signed exit landed via ${f.route}. The other exit is now void, because the nonce has moved.`;
+  }
+  $('dProof').innerHTML = `<div>risk ${f.score}/100 · ripcord ${f.threshold} · ${t(f.at)}</div>` + (f.signals || []).filter((s) => s.points >= .5).sort((a, b) => b.points - a.points)
+    .map((s) => `<div>+${Math.round(s.points)}  ${esc(s.label)}: ${esc(s.detail)}  <span style="color:var(--faint)">[${esc(s.source?.endpoint)} @ ${t(s.source?.fetchedAt)}]</span></div>`).join('');
+  $('dTx').classList.toggle('hidden', !f.sig); if (f.sig) $('dTx').href = 'https://solscan.io/tx/' + f.sig;
+  $('deploy').classList.add('on');
+}
+
+/* ---------------- status → view ---------------- */
+const SENSOR_ORDER = ['depth', 'dev', 'sells', 'whale', 'price', 'quality'];
+async function refresh() {
+  let st; try { st = await api('/api/status'); } catch { return; }
+  const a = st.armed, l = st.latest, f = st.fired;
+  const active = !!(a || f);
+  ['headline', 'truths', 'alti', 'sensors', 'rail'].forEach((id) => $(id).classList.toggle('hidden', !active));
+  $('empty').classList.toggle('hidden', active);
+  view.armed = !!a;
+  view.idle = !active;
+
+  const pill = $('modePill');
+  pill.className = 'pill' + (f ? ' hot' : a ? (a.mode === 'shadow' ? ' warn' : ' live') : '');
+  pill.textContent = f ? 'ripcord pulled' : a ? (a.mode === 'shadow' ? 'shadow · watching' : 'armed · live') + (a.demo ? ' · demo' : '') : 'idle';
+
+  if (f && shownFire !== f.at) { shownFire = f.at; showDeploy(f, a); }
+  if (!active) return;
+
+  const threshold = a?.threshold ?? f?.threshold ?? 60;
+  view.threshold = threshold;
+  const score = l?.score ?? f?.score ?? 0;
+  view.targetRisk = score;
+  const depthSig = l?.signals?.find((s) => s.id === 'depth');
+  if (l?.depth && a?.baseline?.peakDepth) view.targetLevel = Math.min(1, l.depth / a.baseline.peakDepth);
+  view.peakLabel = a?.baseline?.peakAt ? t(a.baseline.peakAt) : '';
+  const m5 = l && st.history.length ? null : null;
+  const sellsSig = l?.signals?.find((s) => s.id === 'sells');
+  const mm = sellsSig?.detail?.match(/(\d+) sells vs (\d+) buys/);
+  if (mm) { view.sells = +mm[1]; view.buys = +mm[2]; }
+
+  // headline
+  const ratio = score / Math.max(threshold, 1);
+  const drop = a?.baseline?.peakDepth && l?.depth ? 1 - l.depth / a.baseline.peakDepth : 0;
+  const pc = l?.signals?.find((s) => s.id === 'price')?.detail?.match(/([+-]?[\d.]+)%/)?.[1];
+  $('hSym').textContent = `${a?.token?.symbol || ''} · ${a?.pool?.name || ''}${a?.mode === 'shadow' ? ' · watching ' + a.owner.slice(0, 4) + '…' + a.owner.slice(-4) : ''}`;
+  $('hText').innerHTML = f ? 'The ripcord has been pulled.'
+    : ratio >= 1 ? `Risk past the ripcord. <em class="hot">Leaving.</em>`
+    : drop > .08 && Math.abs(Number(pc || 0)) < 3 ? `The price is calm. <em class="warn">The pool is draining.</em>`
+    : ratio > .5 ? `Turbulence. <em class="warn">Hand on the ripcord.</em>`
+    : `Calm water. <em>Exit ready.</em>`;
+  $('hSub').textContent = l ? `Checked ${t(l.at)} · every ${st.pollSeconds}s · exit ${st.health?.ok ? 'verified by simulation ' + t(st.health.at) : 'needs re-arming'}` : 'First reading in a few seconds…';
+
+  // truths
+  $('tPrice').textContent = usd(l?.priceUsd);
+  $('tPriceSub').textContent = pc != null ? `${Number(pc) >= 0 ? '+' : ''}${pc}% in 5 min` : 'price · 5m';
+  $('tDepth').textContent = drop ? `${drop > 0 ? '−' : '+'}${Math.abs(drop * 100).toFixed(1)}%` : '0.0%';
+  $('tDepth').style.color = drop > .15 ? 'var(--hot)' : drop > .05 ? 'var(--warn)' : 'var(--calm)';
+  $('tDepthSub').textContent = `depth vs peak · reserves ${usd(l?.reserveUsd)}`;
+
+  // altimeter
+  $('aNum').textContent = score;
+  $('aNum').style.color = `rgb(${riskColor(Math.min(ratio, 1))})`;
+  $('aOf').textContent = `/ 100 · ripcord at ${threshold}`;
+
+  // sensors
+  const sigs = l?.signals || f?.signals || [];
+  $('sensors').innerHTML = SENSOR_ORDER.map((id) => sigs.find((s) => s.id === id)).filter(Boolean).map((s) => {
+    const k = s.points / s.max;
+    return `<div class="sensor ${k > .99 ? 'max' : k > .2 ? 'on' : ''}">
+      <div class="t">${esc(s.label)} <b>+${Math.round(s.points)}</b></div>
+      <div class="meter"><i style="width:${k * 100}%;background-position:${k * 100}% 0"></i></div>
+      <div class="d">${esc(s.detail)}</div>
+      <div class="src">${esc(s.source?.endpoint)} · ${t(s.source?.fetchedAt)}</div></div>`;
+  }).join('');
+
+  timeline(st.history, threshold);
+
+  // cords (exits)
+  $('cords').innerHTML = a ? `<div style="margin-bottom:6px;letter-spacing:.1em">EXIT CORDS · ${a.mode === 'shadow' ? 'SIMULATED' : 'PRE-SIGNED, ONE NONCE'}</div>` + a.exits.map((e, i) => {
+    const hh = st.health?.results?.[i];
+    return `<div class="cord"><i class="dot ${hh ? (hh.ok ? 'ok' : 'bad') : ''}"></i><span>${esc(e.route)}</span>${hh?.receivedLamports != null ? (hh.receivedLamports / 1e9).toFixed(3) + ' SOL' : hh?.ok === false ? 'stale' : ''}</div>`;
+  }).join('') + `<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="padding:5px 10px;font-size:12px" onclick="healthNow()">Re-check</button><button class="btn danger" style="padding:5px 10px;font-size:12px" onclick="disarm()">${a.mode === 'shadow' ? 'Stop' : 'Disarm'}</button></div>` : '';
+}
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>
